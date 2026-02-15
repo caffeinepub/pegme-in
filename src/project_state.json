@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build Pegme.in: a customer-facing website to book butler/waiter services in 3-hour slabs (₹550 per slab), order party essentials and food combos, and request event/organizing services; plus a synchronized partner app (Zomato partner-app style) to recruit/onboard and manage service staff and technical/event partners and fulfill orders.",
+  "architectural_notes": [
+    "Two-sided platform: customer web app + separate partner app; must stay synchronized for booking assignment/fulfillment.",
+    "Integrate WhatsApp as a customer-to-ops ordering/list submission channel tied to a booking."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Pegme.in wordmark logo, clean modern sans-serif (pegme-logo.dim_512x512.png)\n- Landing hero illustration showing outdoor party service with a waiter/butler and event essentials (pegme-hero.dim_1600x900.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-customer-facing-web-app-for-pegme-in-that-explains-the-service-concept-and-allows-customers-to-book-a-butler-waiter-for-a-selected-3-hour-slab-priced-at-550-per-slab",
+      "title": "Create a customer-facing web app for Pegme.in that explains the service concept and allows customers to book a butler/waiter for a selected 3-hour slab priced at ₹550 per slab.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-party-essentials-selection-section-to-the-customer-booking-flow-that-lets-customers-request-essentials-such-as-mini-heating-console-water-dispenser-and-disposables-and-store-the-selected-essentials-on-the-booking",
+      "title": "Add a Party Essentials selection section to the customer booking flow that lets customers request essentials such as mini heating console, water dispenser, and disposables, and store the selected essentials on the booking.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-whatsapp-handoff-from-the-website-after-booking-generate-a-whatsapp-deep-link-prefilled-with-the-customer-s-booking-reference-and-a-prompt-to-paste-their-party-purchase-items-list",
+      "title": "Provide a WhatsApp handoff from the website after booking: generate a WhatsApp deep-link prefilled with the customer’s booking reference and a prompt to paste their party purchase/items list.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-food-combos-booking-section-with-a-veg-platter-and-b-non-veg-platter-options-plus-a-placeholder-area-for-separate-menu-items-that-can-be-expanded-later-and-persist-selections-on-the-booking",
+      "title": "Add a Food Combos booking section with (a) veg platter and (b) non-veg platter options, plus a placeholder area for separate menu items that can be expanded later, and persist selections on the booking.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-organizing-essentials-request-booking-flow-where-customers-can-request-event-services-including-venue-booking-sound-system-lighting-stage-setups-flex-vinyl-billboard-ads-templates-posters-visiting-cards-product-branding-temporary-structures-counter-setup-entry-elements-wooden-steel-structures-and-event-management-notification-teams-store-the-request-details-for-follow-up",
+      "title": "Add an “Organizing Essentials” request/booking flow where customers can request event services including: venue booking; sound system/lighting/stage setups; flex/vinyl billboard ads; templates/posters/visiting cards/product branding; temporary structures (counter setup, entry elements, wooden/steel structures); and event management/notification teams; store the request details for follow-up.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-authentication-using-internet-identity-and-role-based-access-for-two-experiences-1-customer-app-for-creating-viewing-their-own-bookings-requests-2-partner-dashboard-for-partners-to-view-and-manage-assigned-work",
+      "title": "Implement authentication using Internet Identity and role-based access for two experiences: (1) Customer app for creating/viewing their own bookings/requests; (2) Partner dashboard for partners to view and manage assigned work.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-partner-onboarding-registry-feature-where-service-providers-can-register-as-one-of-butler-waiter-event-associate-management-team-or-technical-partner-sound-lighting-stage-store-partner-profile-details-and-availability-fields-sufficient-to-assign-bookings-manually",
+      "title": "Create a partner onboarding/registry feature where service providers can register as one of: butler/waiter, event associate/management team, or technical partner (sound/lighting/stage). Store partner profile details and availability fields sufficient to assign bookings manually.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-partner-dashboard-zomato-partner-app-style-synchronization-but-within-the-web-app-that-shows-assigned-bookings-requests-and-allows-partners-to-update-fulfillment-status-e-g-accepted-on-the-way-started-completed-with-timestamped-updates",
+      "title": "Build a partner dashboard (Zomato-partner-app style synchronization, but within the web app) that shows assigned bookings/requests and allows partners to update fulfillment status (e.g., Accepted, On the way, Started, Completed) with timestamped updates.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-simple-internal-assignment-mechanism-so-a-booking-request-can-be-assigned-to-a-partner-profile-manual-assignment-via-an-admin-like-screen-or-a-protected-internal-route-enabling-end-to-end-synchronization-between-customer-bookings-and-partner-workload",
+      "title": "Provide a simple internal assignment mechanism so a booking/request can be assigned to a partner profile (manual assignment via an admin-like screen or a protected internal route), enabling end-to-end synchronization between customer bookings and partner workload.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-my-bookings-my-requests-area-for-customers-to-view-booking-request-history-current-status-and-details-including-whatsapp-handoff-link-essentials-and-food-combo-selections",
+      "title": "Add a “My Bookings / My Requests” area for customers to view booking/request history, current status, and details including WhatsApp handoff link, essentials, and food combo selections.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-choose-and-apply-a-cohesive-visual-theme-for-the-pegme-in-web-app-colors-typography-spacing-and-component-styling-suitable-for-an-events-party-services-brand-avoid-a-default-unstyled-look-and-apply-consistently-across-customer-and-partner-areas",
+      "title": "Choose and apply a cohesive visual theme for the Pegme.in web app (colors, typography, spacing, and component styling) suitable for an events/party services brand; avoid a default/unstyled look and apply consistently across customer and partner areas.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-static-brand-assets-and-key-marketing-visuals-logo-landing-hero-illustration-and-render-them-in-the-frontend-from-frontend-public-assets-generated-do-not-serve-images-through-the-backend",
+      "title": "Add static brand assets and key marketing visuals (logo + landing hero illustration) and render them in the frontend from frontend/public/assets/generated (do not serve images through the backend).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Customer website: book butler/waiter service for a selected 3-hour slab priced at ₹550",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Customer website: party essentials ordering (e.g., mini heating console, water dispenser, disposables) bundled with/for the booked waiter/butler",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Customer website: allow customers to submit their item list via WhatsApp connected to the website after booking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Customer website: booking slot for food combos (veg/non-veg platters) and separate menu items (menu to be expanded later)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Customer website: 'Organizing essentials' services booking (venue booking, sound/lighting/stage, flex/vinyl ads, design/branding, temporary structures, event management teams)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Partner app (Zomato-like): recruit/onboard and manage butlers/waiters, event associates/management teams, and technical partners (sound/lighting/stage) and sync with customer bookings",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Implement backend data models and APIs to create and store customer bookings, including: service type (butler/waiter), date, time slab, location/address, customer contact fields, optional notes, and booking status lifecycle (e.g., Pending, Assigned, InProgress, Completed, Cancelled).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Pegme.in",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

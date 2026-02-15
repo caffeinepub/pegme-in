@@ -1,0 +1,101 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T23:26:23.713Z",
+  "summary": "Diff adds a Motoko backend actor with booking/partner/user profile types and several React pages/components for booking flow sections, auth gating with Internet Identity, partner/admin UI, pricing/time slabs, and WhatsApp deep-link generation. However, several BuildRequest acceptance criteria are not evidenced in the diff summary (notably stable persistence, organizing-essentials request storage, partner capability categories, and status history with timestamps), and some implemented items appear beyond the request (admin secret-token initialization).",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Persist bookings on IC stable storage so bookings appear after refresh/reload; include required booking fields and allow authorized status updates.",
+      "reason": "backend/main.mo shows in-memory vars/maps (e.g., nextBookingId, bookings = Map.empty) but no evidence of stable variables or preupgrade/postupgrade hooks for stable persistence in the truncated snippet.",
+      "evidence": [
+        "backend/main.mo (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Implement an Organizing Essentials request flow storing multi-category selections + free-text requirements, viewable in a customer “My Requests/Bookings” area, including contact/location fields sufficient for follow-up.",
+      "reason": "Backend data model shows only a single optional field `eventService : ?EventServiceType` on Booking (not multi-select) and no distinct request model/APIs are evidenced; frontend only shows a category picker component, not storage/listing of requests.",
+      "evidence": [
+        "backend/main.mo (truncated)",
+        "frontend/src/components/booking/OrganizingEssentialsCategoryPicker.tsx",
+        "frontend/src/App.tsx (route /organizing-essentials, /my-bookings)"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Partner onboarding/registry must support partner categories (butler/waiter, event associate/management team, technical partner) and store profile details and availability fields sufficient for manual assignment; profile indicates which service categories they can fulfill.",
+      "reason": "PartnerProfile in backend only includes `serviceType : ServiceType` (butler/waiter) and `available : Bool`; no evidence of event/technical categories or service-category capabilities beyond butler/waiter.",
+      "evidence": [
+        "backend/main.mo (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Partner dashboard status updates must be persisted and visible to customer; status history includes timestamps for each change.",
+      "reason": "Backend Booking type includes only a single `status : BookingStatus` and `createdAt`; no evidence of a status-history log with timestamps. Frontend JobStatusUpdater updates a single status value.",
+      "evidence": [
+        "backend/main.mo (truncated)",
+        "frontend/src/components/partner/JobStatusUpdater.tsx"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Add generated brand assets (logo + landing hero illustration) under frontend/public/assets/generated and reference them in UI (no backend image serving).",
+      "reason": "UI references the logo path, but the diff summary does not show the required image files added under frontend/public/assets/generated nor any landing hero image usage.",
+      "evidence": [
+        "frontend/src/components/brand/Logo.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Admin secret-token based access-control initialization via URL parameter `caffeineAdminToken` and backend method `_initializeAccessControlWithSecret`.",
+      "reason": "BuildRequest requires Internet Identity + role-based access but does not request a secret-token admin bootstrap mechanism via URL parameters.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "backend/main.mo (truncated: includes authorization mixins/access control)"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/admin/AssignPartnerDialog.tsx",
+    "frontend/src/components/auth/AccessGate.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/ProfileSetupModal.tsx",
+    "frontend/src/components/booking/FoodCombosSection.tsx",
+    "frontend/src/components/booking/OrganizingEssentialsCategoryPicker.tsx",
+    "frontend/src/components/booking/PartyEssentialsSection.tsx",
+    "frontend/src/components/brand/Logo.tsx",
+    "frontend/src/components/layout/AppLayout.tsx",
+    "frontend/src/components/partner/JobStatusUpdater.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useAuthz.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/pricing.ts",
+    "frontend/src/lib/timeSlabs.ts",
+    "frontend/src/lib/whatsapp.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminAssignmentPage.tsx",
+    "frontend/src/pages/BookingDetailsPage.tsx",
+    "frontend/src/pages/BookingSuccessPage.tsx",
+    "frontend/src/pages/CustomerBookingPage.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/pages/MyBookingsPage.tsx",
+    "frontend/src/pages/OrganizingEssentialsPage.tsx",
+    "frontend/src/pages/PartnerDashboardPage.tsx",
+    "frontend/src/pages/PartnerOnboardingPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

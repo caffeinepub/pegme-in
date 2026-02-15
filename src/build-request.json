@@ -1,0 +1,272 @@
+{
+  "kind": "build_request",
+  "title": "Pegme.in: customer booking site + partner fulfillment dashboard for on-demand party staff and services",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a customer-facing web app for Pegme.in that explains the service concept and allows customers to book a butler/waiter for a selected 3-hour slab priced at ₹550 per slab.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "book a butler or waiter for three hours slab in a day for cost of 550 rupees per slab"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home/landing page clearly states the offering and pricing (₹550 per 3-hour slab).",
+        "Customer can start a booking flow and select a date and a 3-hour time slab.",
+        "Booking summary shows selected slab and total price before submission."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend data models and APIs to create and store customer bookings, including: service type (butler/waiter), date, time slab, location/address, customer contact fields, optional notes, and booking status lifecycle (e.g., Pending, Assigned, InProgress, Completed, Cancelled).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "order a buttler or waiter for there outdoor purchasing work",
+          "the butler we provide as a service for three hours slab in a day"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes methods to create a booking and list bookings (scoped appropriately to the requesting principal/role).",
+        "Each booking persists the required fields and has a status value that can be updated by authorized roles.",
+        "Bookings created from the frontend appear after refresh/reload (persistence on IC stable storage)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add a Party Essentials selection section to the customer booking flow that lets customers request essentials such as mini heating console, water dispenser, and disposables, and store the selected essentials on the booking.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "our company provide essential for party to a waiter which is mini heating console water dispenser and disposable"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Customer can select one or more essentials from a predefined list during booking.",
+        "Booking record stores selected essentials items.",
+        "Booking details screen shows selected essentials."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Provide a WhatsApp handoff from the website after booking: generate a WhatsApp deep-link prefilled with the customer’s booking reference and a prompt to paste their party purchase/items list.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "just drop you list on whtsapp connected to website after ordering your butler for particular slab"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After booking is created, UI displays a “Send list on WhatsApp” button/link.",
+        "The link opens WhatsApp (wa.me) with a prefilled message containing booking ID/reference and guidance text.",
+        "No WhatsApp API integration is used; only a deep link."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a Food Combos booking section with (a) veg platter and (b) non-veg platter options, plus a placeholder area for separate menu items that can be expanded later, and persist selections on the booking.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "seprate booking slot for food combos veg or nonveg platter and separate item as per preference which will be added soon as per menu decide further"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Customer can choose veg platter, non-veg platter, or none in the booking flow.",
+        "UI contains a clearly labeled “Menu items (coming soon)” placeholder section for future expansion.",
+        "Booking record stores selected food combo option."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add an “Organizing Essentials” request/booking flow where customers can request event services including: venue booking; sound system/lighting/stage setups; flex/vinyl billboard ads; templates/posters/visiting cards/product branding; temporary structures (counter setup, entry elements, wooden/steel structures); and event management/notification teams; store the request details for follow-up.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "the last slot named as organizing essential where we can provide our customers some amazing in house services as venue booking for party or events , production elements like sound system lighting and stage setups as per preference; flex and vinyl billboard advertisement; template, poster, visiting cards , product branding as well; temporary structures like counter setup , entry elements , wooden to steel structure building as per order for event production ; in this class we provide management teams to configure notifications around event ongoing and pre production event works"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Customer can submit an Organizing Essentials request with service category selections and free-text requirements.",
+        "Submitted requests are stored and viewable in a customer “My Requests/Bookings” area.",
+        "Request includes contact/location fields sufficient for follow-up."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement authentication using Internet Identity and role-based access for two experiences: (1) Customer app for creating/viewing their own bookings/requests; (2) Partner dashboard for partners to view and manage assigned work.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "I need particular partner app for my main or customer app to recruit and setup the butler or services guy as per demand ... as syncronize as zomato partner app does it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can sign in/out with Internet Identity.",
+        "A signed-in customer can view only their own bookings/requests.",
+        "A signed-in partner can access the partner dashboard and cannot access other customers’ private booking data unless assigned."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create a partner onboarding/registry feature where service providers can register as one of: butler/waiter, event associate/management team, or technical partner (sound/lighting/stage). Store partner profile details and availability fields sufficient to assign bookings manually.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "recruit and setup the butler or services guy as per demand ... production team recruits or on board partners for sound system ,lighting , stage setups technical support partner"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Partner can create/edit a profile including partner type/category and contact details.",
+        "Backend stores partner profiles and exposes methods to read/update them by the owning principal.",
+        "Partner profile indicates which service categories they can fulfill."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Build a partner dashboard (Zomato-partner-app style synchronization, but within the web app) that shows assigned bookings/requests and allows partners to update fulfillment status (e.g., Accepted, On the way, Started, Completed) with timestamped updates.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "syncronize as zomato partner app does it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Partner dashboard lists assigned jobs with key details (date/time slab, location, requested essentials/food/organizing category).",
+        "Partner can update job status; updates are persisted and visible to the customer in their booking details.",
+        "Status history includes timestamps for each change."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Provide a simple internal assignment mechanism so a booking/request can be assigned to a partner profile (manual assignment via an admin-like screen or a protected internal route), enabling end-to-end synchronization between customer bookings and partner workload.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "our near by partner will be there to serve you at a time"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There is a protected UI to assign a booking/request to a partner (by selecting from registered partners).",
+        "Once assigned, the booking appears in the selected partner’s dashboard.",
+        "Customer booking details show that the booking is assigned (without exposing unnecessary partner private data)."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Add a “My Bookings / My Requests” area for customers to view booking/request history, current status, and details including WhatsApp handoff link, essentials, and food combo selections.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "after ordering your butler for particular slab"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Customer can see a list of their created bookings/requests.",
+        "Each entry shows current status and key details (date/time slab, type, price if applicable).",
+        "Details page includes the WhatsApp deep link and selected add-ons (essentials/food)."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Choose and apply a cohesive visual theme for the Pegme.in web app (colors, typography, spacing, and component styling) suitable for an events/party services brand; avoid a default/unstyled look and apply consistently across customer and partner areas.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI uses a consistent palette, typography scale, and spacing system across pages.",
+        "Customer and partner sections share a coherent brand style while remaining clearly distinct in navigation.",
+        "No blue/purple-dominant default theme unless explicitly required."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Add static brand assets and key marketing visuals (logo + landing hero illustration) and render them in the frontend from frontend/public/assets/generated (do not serve images through the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced by the UI.",
+        "Landing page shows the hero image and the Pegme.in logo in header/nav.",
+        "Build does not rely on backend endpoints for images."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo; no additional backend services.",
+    "Use Internet Identity for authentication; do not add third-party auth providers.",
+    "Do not modify files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT; compose them instead.",
+    "No external databases or third-party real-time systems; persist data on the Internet Computer canister.",
+    "WhatsApp integration must be a deep link (wa.me) only; no WhatsApp Business/API integration."
+  ],
+  "nonGoals": [
+    "Online payments collection (e.g., UPI/Stripe) and invoicing.",
+    "Live tracking, push notifications, SMS/WhatsApp automation, or WebSocket-based real-time updates.",
+    "Automatic partner matching/dispatch optimization (keep assignment manual unless otherwise specified).",
+    "Native mobile apps (Android/iOS) or separate codebases; implement as a responsive web app."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Pegme.in wordmark logo, clean modern sans-serif (pegme-logo.dim_512x512.png)",
+      "Landing hero illustration showing outdoor party service with a waiter/butler and event essentials (pegme-hero.dim_1600x900.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [
+      "Build Pegme.in: customer booking site for on-demand butler/waiter + party essentials/food combos + event organizing services, with a synchronized partner dashboard for fulfillment."
+    ],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for all user-facing UI text."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [
+      "Founder name: Ankur; domain: pegme.in; base service price: ₹550 per 3-hour slab."
+    ],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
