@@ -2,5 +2,7 @@
   "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including bookings, partner profiles, assignments, and state invalidation management; fixed to use useInternetIdentity for identity access.",
   "frontend/src/pages/CustomerBookingPage.tsx": "Customer booking form page for butler/waiter service with date/time slab selection, party essentials, food combos, and booking summary; fixed ServiceType casting with unknown.",
   "frontend/src/pages/OrganizingEssentialsPage.tsx": "Event services request form allowing customers to select organizing categories and submit detailed requirements; fixed EventServiceType casting with unknown.",
-  "frontend/src/pages/PartnerOnboardingPage.tsx": "Partner registration page for service providers to create profiles and join the platform; fixed ServiceType casting with unknown."
+  "frontend/src/pages/PartnerOnboardingPage.tsx": "Partner registration page for service providers to create profiles and join the platform; fixed ServiceType casting with unknown.",
+  "frontend/src/lib/whatsapp.ts": "WhatsApp link generator utilities with business number constant (919667340704) for booking messages and general contact links.",
+  "frontend/src/components/layout/AppLayout.tsx": "Main application layout with header navigation, mobile menu, footer, and site-wide WhatsApp contact link visible on all pages in both desktop and mobile views."
 }

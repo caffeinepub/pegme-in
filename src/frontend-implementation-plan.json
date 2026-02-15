@@ -1,382 +1,53 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Pegme.in responsive web app: customer booking + partner dashboard (frontend)",
+  "title": "Site-wide business WhatsApp number + booking WhatsApp deep-link default",
   "requirements": [
     {
-      "id": "REQ-1",
-      "summary": "Customer-facing landing + booking flow for butler/waiter with ₹550 per 3-hour slab selection and pre-submit summary.",
+      "id": "REQ-14",
+      "summary": "Update the WhatsApp deep-link generator to default to the business WhatsApp number (919667340704) for all booking-related WhatsApp links.",
       "acceptanceCriteria": [
-        "Home/landing page clearly states the offering and pricing (₹550 per 3-hour slab).",
-        "Customer can start a booking flow and select a date and a 3-hour time slab.",
-        "Booking summary shows selected slab and total price before submission."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "create",
-          "description": "Create the app shell and route wiring for customer landing and booking flow pages (and shared layout). Ensure the landing content includes the ₹550 per 3-hour slab pricing callout."
-        },
-        {
-          "path": "frontend/src/pages/LandingPage.tsx",
-          "operation": "create",
-          "description": "Implement the customer landing page explaining Pegme.in’s offering (butler/waiter) and pricing ₹550 per 3-hour slab, with a clear CTA into the booking flow. Use shadcn-ui building blocks for hero/CTA sections and cards. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/pages/CustomerBookingPage.tsx",
-          "operation": "create",
-          "description": "Implement the booking flow UI for selecting service type (butler/waiter), date, and 3-hour time slab; include a booking summary panel showing selections and total ₹550 before submission. Use shadcn-ui form controls (e.g., inputs, selects, cards) by composing existing UI components. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/lib/pricing.ts",
-          "operation": "create",
-          "description": "Add pricing constants/helpers to compute totals (₹550 per 3-hour slab) and keep price display consistent across booking summary and history views."
-        },
-        {
-          "path": "frontend/src/lib/timeSlabs.ts",
-          "operation": "create",
-          "description": "Define a predefined list of 3-hour time slabs and helper utilities for labeling/validation used by the booking flow and booking details."
-        },
-        {
-          "path": "frontend/src/hooks/useBookings.ts",
-          "operation": "create",
-          "description": "Create React Query hooks to create a booking and read booking(s) for the signed-in user using the existing actor methods from the backend interface (createBooking/getBooking/getBookingsByCustomer). Ensure hooks are identity/actor-aware via useActor."
-        }
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "summary": "Add Party Essentials selection to booking flow and show selections in booking details/history UI.",
-      "acceptanceCriteria": [
-        "Customer can select one or more essentials from a predefined list during booking.",
-        "Booking record stores selected essentials items.",
-        "Booking details screen shows selected essentials."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/booking/PartyEssentialsSection.tsx",
-          "operation": "create",
-          "description": "Create a Party Essentials section (mini heating console, water dispenser, disposables) with multi-select toggles/checkboxes to be embedded in the booking flow. Use shadcn-ui checkbox/switch components by composing existing UI primitives. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/pages/CustomerBookingPage.tsx",
-          "operation": "modify",
-          "description": "Wire PartyEssentialsSection into the booking flow and include selected essentials in the CreateBookingInput payload (partyEssentials) when submitting."
-        },
-        {
-          "path": "frontend/src/pages/BookingDetailsPage.tsx",
-          "operation": "create",
-          "description": "Create a booking details screen that renders key booking info and clearly shows selected Party Essentials (if any). Use shadcn-ui cards/badges for readable summary. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Register and link a route for BookingDetailsPage so it is reachable from My Bookings and post-booking success states."
-        }
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "summary": "WhatsApp deep-link handoff after booking creation and on booking details page, prefilled with booking reference and guidance text.",
-      "acceptanceCriteria": [
-        "After booking is created, UI displays a “Send list on WhatsApp” button/link.",
-        "The link opens WhatsApp (wa.me) with a prefilled message containing booking ID/reference and guidance text.",
-        "No WhatsApp API integration is used; only a deep link."
+        "`generateWhatsAppLink` defaults to the business number derived from 9667340704 (i.e., 919667340704) when no phoneNumber is passed.",
+        "Existing pages that call `generateWhatsAppLink(bookingId)` (e.g., booking success/details flows) open `https://wa.me/919667340704?...` and preserve the current prefilled booking message template.",
+        "No other WhatsApp number remains as the default in the codebase."
       ],
       "file_operations": [
         {
           "path": "frontend/src/lib/whatsapp.ts",
-          "operation": "create",
-          "description": "Implement a helper to generate a wa.me deep link with a prefilled message including booking ID/reference and a prompt to paste party purchase/items list."
+          "operation": "modify",
+          "description": "Replace the current default phone number with the business WhatsApp number in wa.me format (919667340704) while preserving the existing booking prefilled message template; consider centralizing the business number as an exported constant to ensure no other default number remains."
         },
         {
           "path": "frontend/src/pages/BookingSuccessPage.tsx",
-          "operation": "create",
-          "description": "Create a post-booking success page that displays the booking reference and a prominent “Send list on WhatsApp” deep link button using the helper. Use shadcn-ui button styling by composing existing UI components. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/pages/CustomerBookingPage.tsx",
           "operation": "modify",
-          "description": "After createBooking succeeds, navigate to BookingSuccessPage with the created booking id/reference available for WhatsApp handoff."
+          "description": "Verify booking success WhatsApp CTA relies on `generateWhatsAppLink(bookingId)` with no overriding phone number so it uses the updated business default and continues to include the current prefilled booking message template."
         },
         {
           "path": "frontend/src/pages/BookingDetailsPage.tsx",
           "operation": "modify",
-          "description": "Add a “Send list on WhatsApp” deep link in booking details using the wa.me generator so it’s available for later use."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Wire BookingSuccessPage route so it is reachable after booking submission."
+          "description": "Verify booking details WhatsApp CTA relies on `generateWhatsAppLink(bookingId)` with no overriding phone number so it uses the updated business default and continues to include the current prefilled booking message template."
         }
       ]
     },
     {
-      "id": "REQ-5",
-      "summary": "Add Food Combos selection (veg/non-veg/none) plus a 'Menu items (coming soon)' placeholder; persist and render selection.",
+      "id": "REQ-15",
+      "summary": "Add a responsive, site-wide WhatsApp contact link in the shared layout that opens a wa.me link to the business number in a new tab with English labeling.",
       "acceptanceCriteria": [
-        "Customer can choose veg platter, non-veg platter, or none in the booking flow.",
-        "UI contains a clearly labeled “Menu items (coming soon)” placeholder section for future expansion.",
-        "Booking record stores selected food combo option."
+        "A visible WhatsApp contact link/button is present on all pages via the shared layout (e.g., in `AppLayout`).",
+        "Clicking the WhatsApp contact link/button opens `https://wa.me/919667340704` (optionally with a simple prefilled greeting) in a new tab/window.",
+        "The contact element is responsive: visible and usable on both desktop and mobile navigation/layout.",
+        "All user-facing labels for this contact element are in English (e.g., \"WhatsApp: +91 96673 40704\" or \"Chat on WhatsApp\")."
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/booking/FoodCombosSection.tsx",
-          "operation": "create",
-          "description": "Create Food Combos selection UI with mutually exclusive options (veg platter / non-veg platter / none) and a clearly labeled “Menu items (coming soon)” placeholder area. Use shadcn-ui radio-group/card patterns by composing existing UI primitives. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/pages/CustomerBookingPage.tsx",
+          "path": "frontend/src/lib/whatsapp.ts",
           "operation": "modify",
-          "description": "Embed FoodCombosSection in the booking flow and include the chosen foodCombos in CreateBookingInput when submitting."
-        },
-        {
-          "path": "frontend/src/pages/BookingDetailsPage.tsx",
-          "operation": "modify",
-          "description": "Render the selected Food Combo option in booking details (and keep the 'coming soon' section only in booking flow, not details)."
-        }
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "summary": "Add Organizing Essentials request flow with category selections and free-text requirements, stored as requests and viewable under customer history.",
-      "acceptanceCriteria": [
-        "Customer can submit an Organizing Essentials request with service category selections and free-text requirements.",
-        "Submitted requests are stored and viewable in a customer “My Requests/Bookings” area.",
-        "Request includes contact/location fields sufficient for follow-up."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/OrganizingEssentialsPage.tsx",
-          "operation": "create",
-          "description": "Create a dedicated Organizing Essentials request form page allowing customers to select organizing categories (venue booking; sound system; lighting; stage setups; flex/vinyl billboard ads; templates/posters/visiting cards/product branding; temporary structures; event management/notification teams) and provide free-text requirements, plus contact and location. Persist via createBooking using available fields (eventService + notes/contact/location) and clearly label the submission as a request. Use shadcn-ui form components by composing existing UI primitives. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/components/booking/OrganizingEssentialsCategoryPicker.tsx",
-          "operation": "create",
-          "description": "Implement a category picker UI for Organizing Essentials requests. If multiple categories are chosen in UI, serialize selections into the notes field for follow-up while still setting a primary eventService value for compatibility with the current backend interface. Use shadcn-ui checkbox/badge components by composing existing UI primitives. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Add route wiring and navigation entry to reach the Organizing Essentials request page from the customer area."
-        },
-        {
-          "path": "frontend/src/pages/MyBookingsPage.tsx",
-          "operation": "create",
-          "description": "Implement a combined customer history page (“My Bookings / My Requests”) that lists both standard staff bookings and Organizing Essentials requests (distinguished via presence of eventService / labeling), pulling data for the signed-in principal and linking to booking/request details. Use shadcn-ui table/list/card patterns by composing existing UI primitives. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/pages/BookingDetailsPage.tsx",
-          "operation": "modify",
-          "description": "Extend details rendering to show Organizing Essentials category/notes/contact/location when the record represents a request (eventService present)."
-        }
-      ]
-    },
-    {
-      "id": "REQ-7",
-      "summary": "Internet Identity authentication + role-based access UI gates for customer vs partner vs admin experiences.",
-      "acceptanceCriteria": [
-        "User can sign in/out with Internet Identity.",
-        "A signed-in customer can view only their own bookings/requests.",
-        "A signed-in partner can access the partner dashboard and cannot access other customers’ private booking data unless assigned."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/auth/LoginButton.tsx",
-          "operation": "create",
-          "description": "Add a reusable Login/Logout button using the Internet Identity hook and clearing cached React Query data on logout, following the authorization component’s frontend guidance. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/hooks/useAuthz.ts",
-          "operation": "create",
-          "description": "Create hooks for authorization-aware UI: fetch getCallerUserRole, isCallerAdmin, and getCallerUserProfile; expose derived flags (isAuthenticated, isPartner, isAdmin) and loading states. Follow the authorization component’s frontend guidance for avoiding profile-setup modal flash. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/components/auth/ProfileSetupModal.tsx",
-          "operation": "create",
-          "description": "Implement first-login profile capture (ask for name) and persist via saveCallerUserProfile; avoid showing principal id. Use shadcn-ui dialog and form inputs by composing existing UI primitives. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/components/auth/AccessGate.tsx",
-          "operation": "create",
-          "description": "Create a route/content gate component that requires login before showing private app data and displays an access denied screen for unauthorized roles (customer/partner/admin gating). Use authorization component concepts (roles and graceful handling of authorization traps). Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Integrate LoginButton into the global header; enforce authenticated access for private routes (My Bookings, Booking Details, Partner pages, Admin assignment) using AccessGate and role checks from useAuthz; ensure public landing remains accessible."
-        }
-      ]
-    },
-    {
-      "id": "REQ-8",
-      "summary": "Partner onboarding/registry UI to create/edit partner profile (type/category, contact) and availability, stored against the signed-in principal.",
-      "acceptanceCriteria": [
-        "Partner can create/edit a profile including partner type/category and contact details.",
-        "Backend stores partner profiles and exposes methods to read/update them by the owning principal.",
-        "Partner profile indicates which service categories they can fulfill."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/PartnerOnboardingPage.tsx",
-          "operation": "create",
-          "description": "Create a partner onboarding page where a signed-in user can register as a partner (butler/waiter, event associate/management team, or technical partner for sound/lighting/stage). Use createPartnerProfile for initial creation, saveCallerUserProfile to mark isPartner/partnerId, and allow toggling availability via updatePartnerAvailability. Use shadcn-ui form components by composing existing UI primitives. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/hooks/usePartners.ts",
-          "operation": "create",
-          "description": "Create React Query hooks to read the current partner profile (via userProfile.partnerId + getPartnerProfile), and to create partner profiles / update availability using actor methods."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Add route wiring and navigation entry for partner onboarding (visible when signed in; shown to partners or users who want to become partners)."
-        }
-      ]
-    },
-    {
-      "id": "REQ-9",
-      "summary": "Partner dashboard listing assigned jobs and enabling fulfillment status updates that reflect in customer booking details UI.",
-      "acceptanceCriteria": [
-        "Partner dashboard lists assigned jobs with key details (date/time slab, location, requested essentials/food/organizing category).",
-        "Partner can update job status; updates are persisted and visible to the customer in their booking details.",
-        "Status history includes timestamps for each change."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/PartnerDashboardPage.tsx",
-          "operation": "create",
-          "description": "Create a partner dashboard page gated to partner users that lists assigned bookings/requests using getBookingsByPartner(partnerId). Show key details (date/time slab, location, essentials, food combos, organizing category) and provide controls to update status via updateBookingForPartner. Use shadcn-ui tables/cards and buttons by composing existing UI primitives. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/components/partner/JobStatusUpdater.tsx",
-          "operation": "create",
-          "description": "Create a reusable status update control for partner jobs (Accepted/On the way/Started/Completed mapped to available BookingStatus values) and attach a client-side timestamp display for the update action in the UI; refetch job data after updates. Use shadcn-ui select/buttons by composing existing UI primitives. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/pages/BookingDetailsPage.tsx",
-          "operation": "modify",
-          "description": "Ensure booking details renders current status prominently and refreshes after partner updates; add a lightweight UI section for status progression (and display any locally captured timestamps if available in the UI state)."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Add route wiring and navigation entry for the partner dashboard (only visible to partner users via role/profile gating)."
-        }
-      ]
-    },
-    {
-      "id": "REQ-10",
-      "summary": "Protected internal assignment UI to manually assign bookings/requests to partner profiles for end-to-end synchronization.",
-      "acceptanceCriteria": [
-        "There is a protected UI to assign a booking/request to a partner (by selecting from registered partners).",
-        "Once assigned, the booking appears in the selected partner’s dashboard.",
-        "Customer booking details show that the booking is assigned (without exposing unnecessary partner private data)."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/AdminAssignmentPage.tsx",
-          "operation": "create",
-          "description": "Create a protected internal (admin-only) assignment screen that lists bookings/requests and partners (getAllBookings/getAllPartners) and allows manual assignment via assignBookingToPartner. Use shadcn-ui select/table components by composing existing UI primitives. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/components/admin/AssignPartnerDialog.tsx",
-          "operation": "create",
-          "description": "Implement an assignment dialog/panel for selecting a partner and confirming assignment; trigger refetches after successful assignment. Use shadcn-ui dialog/select components by composing existing UI primitives. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/pages/BookingDetailsPage.tsx",
-          "operation": "modify",
-          "description": "Display that a booking/request is assigned when partner id is present, without exposing partner private contact details (show only minimal partner label like 'Assigned')."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Wire the admin assignment route and gate it using isCallerAdmin via AccessGate."
-        }
-      ]
-    },
-    {
-      "id": "REQ-11",
-      "summary": "Customer “My Bookings / My Requests” area listing history and details (status, key info, WhatsApp link, essentials, food).",
-      "acceptanceCriteria": [
-        "Customer can see a list of their created bookings/requests.",
-        "Each entry shows current status and key details (date/time slab, type, price if applicable).",
-        "Details page includes the WhatsApp deep link and selected add-ons (essentials/food)."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/MyBookingsPage.tsx",
-          "operation": "modify",
-          "description": "Ensure the history list shows current status and key details (date/time slab, service type, and computed price where applicable) and links to BookingDetailsPage. Keep customer data scoped to the signed-in principal."
-        },
-        {
-          "path": "frontend/src/pages/BookingDetailsPage.tsx",
-          "operation": "modify",
-          "description": "Ensure details include WhatsApp deep link and selected add-ons (Party Essentials and Food Combos), plus organizing request details when applicable."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Add route wiring and navigation entry for “My Bookings / My Requests” and gate it to authenticated users."
-        }
-      ]
-    },
-    {
-      "id": "REQ-12",
-      "summary": "Apply a cohesive Pegme.in brand theme (non-default, not blue/purple-dominant) consistently across customer and partner areas.",
-      "acceptanceCriteria": [
-        "UI uses a consistent palette, typography scale, and spacing system across pages.",
-        "Customer and partner sections share a coherent brand style while remaining clearly distinct in navigation.",
-        "No blue/purple-dominant default theme unless explicitly required."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/index.css",
-          "operation": "create",
-          "description": "Add the Tailwind base/components/utilities import file expected by src/main.tsx and define Pegme.in brand CSS variables (primary/secondary/accent) with a warm events/party palette (e.g., amber/coral + charcoal neutrals) to avoid a blue/purple-dominant default look."
-        },
-        {
-          "path": "frontend/index.css",
-          "operation": "modify",
-          "description": "Align existing CSS variable theme tokens with the Pegme.in brand palette and typography defaults to ensure consistent styling across the app (and reduce risk if other entry points import this file)."
-        },
-        {
-          "path": "frontend/src/components/layout/AppLayout.tsx",
-          "operation": "create",
-          "description": "Create a shared layout component (header/nav + content container) with consistent spacing and section styling, and add clear navigation separation between Customer and Partner areas. Use shadcn-ui navigation/button primitives by composing existing UI components. Verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Wrap routes in AppLayout and apply consistent page-level structure so theme is applied uniformly across customer and partner pages."
-        }
-      ]
-    },
-    {
-      "id": "REQ-13",
-      "summary": "Add generated brand assets (logo + hero illustration) as static frontend assets and render them on the landing page/header.",
-      "acceptanceCriteria": [
-        "Generated images exist under frontend/public/assets/generated and are referenced by the UI.",
-        "Landing page shows the hero image and the Pegme.in logo in header/nav.",
-        "Build does not rely on backend endpoints for images."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/brand/Logo.tsx",
-          "operation": "create",
-          "description": "Create a Logo component that renders the generated wordmark image from frontend/public/assets/generated/pegme-logo.dim_512x512.png (static asset; no backend usage)."
-        },
-        {
-          "path": "frontend/src/pages/LandingPage.tsx",
-          "operation": "modify",
-          "description": "Render the landing hero illustration from frontend/public/assets/generated/pegme-hero.dim_1600x900.png and ensure it appears alongside the service/pricing explanation. Use responsive layout patterns with Tailwind and shadcn-ui container/card composition. Verify the component's usage instructions before implementing."
+          "description": "Add a small helper for a generic business WhatsApp contact wa.me link (optionally accepting an optional greeting text), reusing the same business number constant used by booking WhatsApp links to avoid duplication."
         },
         {
           "path": "frontend/src/components/layout/AppLayout.tsx",
           "operation": "modify",
-          "description": "Place the Pegme.in logo in the header/nav using the Logo component and ensure it is shown across both customer and partner areas."
+          "description": "Add a site-wide WhatsApp contact element to the shared layout (header and mobile menu, and optionally footer) that links to `https://wa.me/919667340704` in a new tab/window with English text (e.g., \"Chat on WhatsApp\" / \"WhatsApp: +91 96673 40704\"); ensure it is visible and usable on both desktop and mobile. Verify the component's usage instructions before implementing."
         }
       ]
     }

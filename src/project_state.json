@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 3,
+  "projectStateVersion": 5,
   "summary": "Build Pegme.in: a customer-facing website to book butler/waiter services in 3-hour slabs (₹550 per slab), order party essentials and food combos, and request event/organizing services; plus a synchronized partner app (Zomato partner-app style) to recruit/onboard and manage service staff and technical/event partners and fulfill orders.",
   "architectural_notes": [
     "Two-sided platform: customer web app + separate partner app; must stay synchronized for booking assignment/fulfillment.",
@@ -8,7 +8,6 @@
   ],
   "known_issues": [],
   "isFixRequest": false,
-  "imageRequirements": "## Required Images\n- Pegme.in wordmark logo, clean modern sans-serif (pegme-logo.dim_512x512.png)\n- Landing hero illustration showing outdoor party service with a waiter/butler and event essentials (pegme-hero.dim_1600x900.png)",
   "existing_features": [
     {
       "id": "feature-create-a-customer-facing-web-app-for-pegme-in-that-explains-the-service-concept-and-allows-customers-to-book-a-butler-waiter-for-a-selected-3-hour-slab-priced-at-550-per-slab",
@@ -105,6 +104,22 @@
         "REQ-13"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-update-the-pegme-in-whatsapp-deep-link-generator-to-use-the-business-whatsapp-number-9667340704-by-default-formatted-for-wa-me-with-country-code-so-booking-related-whatsapp-buttons-open-chats-to-that-number",
+      "title": "Update the Pegme.in WhatsApp deep-link generator to use the business WhatsApp number 9667340704 by default (formatted for wa.me with country code), so booking-related WhatsApp buttons open chats to that number.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-site-wide-whatsapp-contact-entry-in-the-app-layout-header-and-or-footer-that-links-to-the-business-whatsapp-number-9667340704-using-a-wa-me-link-with-country-code-with-user-facing-text-in-english",
+      "title": "Add a site-wide WhatsApp contact entry in the app layout (header and/or footer) that links to the business WhatsApp number 9667340704 using a wa.me link with country code, with user-facing text in English.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -150,6 +165,12 @@
       "reqIds": [
         "REQ-2"
       ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add site-wide WhatsApp contact number/link (9667340704) on the Pegme.in website (e.g., header/footer/button) so users can reach the business via WhatsApp",
+      "reqIds": [],
       "status": "pending"
     }
   ],
